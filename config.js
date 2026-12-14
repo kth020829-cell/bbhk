@@ -1,10 +1,9 @@
-// Firebase 콘솔 → 프로젝트 설정 → 내 앱(웹 </>) 에서 복사한 값으로 바꿔주세요.
-// 이 값들은 공개돼도 괜찮은 정보예요. (보안은 Firestore 규칙이 맡아요)
+// Firebase 콘솔 → 프로젝트 설정 → 내 앱에서 복사한 값 (공개돼도 괜찮은 정보예요)
 export const firebaseConfig = {
-  apiKey: "여기에-apiKey",
-  authDomain: "프로젝트ID.firebaseapp.com",
-  projectId: "프로젝트ID",
-  storageBucket: "프로젝트ID.firebasestorage.app",
-  messagingSenderId: "000000000000",
-  appId: "1:000000000000:web:0000000000000000"
+  apiKey: "AIzaSyCi_XMF3SuFWRoHIU54g7ge8Ona1cmbios",
+  authDomain: "bbhk-wiki-5d99b.firebaseapp.com",
+  projectId: "bbhk-wiki-5d99b",
+  storageBucket: "bbhk-wiki-5d99b.firebasestorage.app",
+  messagingSenderId: "622859595060",
+  appId: "1:622859595060:web:38edcd1415086ca2960961"
 };
