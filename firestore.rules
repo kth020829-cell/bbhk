@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 링크를 아는 사람은 누구나 읽고 쓸 수 있어요.
+    // 대신 정해진 문서/모양만 저장되고, 편집 역사는 지울 수 없어서 언제든 되돌릴 수 있어요.
+
+    // 문서: 박박허김, 박한수, 박재민, 허구름, 김태현
+    match /people/{id} {
+      allow read: if true;
+      allow write: if id in ['bbhk', 'hansu', 'jaemin', 'gureum', 'taehyun']
+        && request.resource.data.keys().hasOnly(['oneliner', 'info', 'body', 'cover', 'updatedAt', 'editor'])
+        && request.resource.data.get('body', '').size() < 200000;
+      allow delete: if false;
+    }
+
+    // 사진 (한 장에 약 0.2MB로 줄여서 저장됨)
+    match /photos/{id} {
+      allow read: if true;
+      allow create, update: if request.resource.data.person in ['hansu', 'jaemin', 'gureum', 'taehyun']
+        && request.resource.data.src is string
+        && request.resource.data.src.matches('^data:image/.*')
+        && request.resource.data.src.size() < 400000;
+      allow delete: if true;
+    }
+
+    // 편집 역사: 새로 쓰기만 되고 고치거나 지울 수 없음
+    match /history/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.person in ['bbhk', 'hansu', 'jaemin', 'gureum', 'taehyun']
+        && request.resource.data.get('body', '').size() < 200000;
+    }
+  }
+}
