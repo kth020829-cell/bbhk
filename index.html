@@ -289,9 +289,11 @@ function nick(){try{return localStorage.getItem('bbhk-nick')||''}catch(e){return
 function setNick(v){try{localStorage.setItem('bbhk-nick',v)}catch(e){}}
 
 /* ---------- wiki markup ---------- */
+/* footnotes: [* ...] may contain [[links]], so match brackets by depth */
+function fnPass(s,ctx){let o='',i=0;for(;;){const j=s.indexOf('[*',i);if(j<0){o+=s.slice(i);break}let d=0,k=j;for(;k<s.length;k++){if(s[k]==='[')d++;else if(s[k]===']'&&--d===0)break}if(k>=s.length){o+=s.slice(i);break}o+=s.slice(i,j);const t=s.slice(j+2,k).replace(/^\s/,'');if(ctx.fns&&t){ctx.fns.push(t);const n=ctx.fns.length;o+=`<sup class="f"><a href="#${hashOf(S.route)}" data-fn="${n}" id="r-${n}">[${n}]</a></sup>`}i=k+1}return o}
 function inline(s,ctx){
   s=esc(s);
-  s=s.replace(/\[\*\s?(.+?)\]/g,(_,t)=>{if(!ctx.fns)return'';ctx.fns.push(t);const n=ctx.fns.length;return `<sup class="f"><a href="#${hashOf(S.route)}" data-fn="${n}" id="r-${n}">[${n}]</a></sup>`});
+  s=fnPass(s,ctx);
   s=s.replace(/\{\{\{#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[a-zA-Z]{3,20}) (.+?)\}\}\}/g,(_,c,t)=>`<span style="color:${/^[0-9a-fA-F]+$/.test(c)?'#'+c:c}">${t}</span>`);
   s=s.replace(/\{\{\{([+-])([1-5]) (.+?)\}\}\}/g,(_,sg,n,t)=>`<span style="font-size:${sg==='+'?(1+n*.2):(1-n*.1)}em">${t}</span>`);
   s=s.replace(/&#39;&#39;&#39;(.+?)&#39;&#39;&#39;/g,'<b>$1</b>');
